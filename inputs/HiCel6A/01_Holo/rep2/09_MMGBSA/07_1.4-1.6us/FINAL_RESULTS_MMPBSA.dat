@@ -1,0 +1,106 @@
+| Run on Thu Jun  4 05:25:22 2026
+|
+|Input file:
+|--------------------------------------------------------------
+|#input file for running PB and GB
+|&general
+|  startframe=70001, endframe=80000, interval=5, keep_files=0,
+|  receptor_mask=":1-361", ligand_mask=":362",
+|  strip_mask=:WAT,:HOH,:Na+,:Cl-,:K+,:Mg2+,:SOD,:CLA,
+|/
+|&gb
+|  igb=5, saltcon=0.150,
+|/
+|&decomp
+|  idecomp=2, dec_verbose=1, csv_format=0,
+|  print_res="1-362"
+|/
+|
+|
+|
+|#mpirun -np 4 MMPBSA.py.MPI -O -i mmpbsa.in -o FINAL_result_rep1_90ns.dat -do FINAL_result-decomp_rep1_90ns.dat -sp complex.box.parm7 -cp complex.parm7 -rp rec.parm7 -lp lig.parm7 -y $(find ../../ -name '../../03_prod/prod*ns.mdcrd' | sort -V) -eo dados_Energ_rep1_90ns.csv
+|
+|#exe="/home/users/clauberh/miniconda3/envs/ambertools24/bin/MMPBSA.py.MPI"
+|#mpirun -np 4 $exe -O -i mmGB-PBsa1.in -o FINAL_Ep_150.dat -do FINAL_decomp_150.dat -sp ../#complex_box.top -cp ../complex.top -rp ../../receptor.top -lp ../../ligand.top -y ../#prod150ns.mdcrd -eo input_150.csv
+|
+|#srun -n 24 MMPBSA.py.MPI -O -i mmpbsa.in -sp ../00_preparation/complex.box.parm7 -cp ../00_preparation/complex.parm7 -rp ../00_preparation/rec.parm7 -lp ../00_preparation/lig.parm7 -y ../04_traj/1us_wat.mdcrd -o FINAL_RESULTS_MMPBSA.dat -do FINAL_DECOMP_MMPBSA.dat -eo FINAL_DECOMP_MMPBSA.csv
+|--------------------------------------------------------------
+|MMPBSA.py Version=14.0
+|Solvated complex topology file:  ../../00_preparation/complex.box.parm7
+|Complex topology file:           ../../00_preparation/complex.parm7
+|Receptor topology file:          ../../00_preparation/rec.parm7
+|Ligand topology file:            ../../00_preparation/lig.parm7
+|Initial mdcrd(s):                ../../04_traj/2us_wat.nc
+|
+|Receptor mask:                  ":1-361"
+|Ligand mask:                    ":362"
+|Ligand residue name is "BGLC"
+|
+|Calculations performed using 2000.8 complex frames.
+|
+|Generalized Born ESURF calculated using 'LCPO' surface areas
+|
+|All units are reported in kcal/mole.
+-------------------------------------------------------------------------------
+-------------------------------------------------------------------------------
+
+GENERALIZED BORN:
+
+Complex:
+Energy Component            Average              Std. Dev.   Std. Err. of Mean
+-------------------------------------------------------------------------------
+VDWAALS                  -2603.2885               25.5719              0.5718
+EEL                     -22622.3636              107.1781              2.3966
+EGB                      -3391.2735               79.5735              1.7793
+ESURF                      131.9666                2.2798              0.0510
+
+G gas                   -25225.6521              107.1617              2.3962
+G solv                   -3259.3069               78.5582              1.7566
+
+TOTAL                   -28484.9590               58.7562              1.3138
+
+
+Receptor:
+Energy Component            Average              Std. Dev.   Std. Err. of Mean
+-------------------------------------------------------------------------------
+VDWAALS                  -2505.0857               24.8773              0.5563
+EEL                     -21887.2559              106.2430              2.3757
+EGB                      -3405.3977               79.4703              1.7770
+ESURF                      133.8538                2.2229              0.0497
+
+G gas                   -24392.3416              106.1903              2.3745
+G solv                   -3271.5439               78.4496              1.7542
+
+TOTAL                   -27663.8855               58.0112              1.2972
+
+
+Ligand:
+Energy Component            Average              Std. Dev.   Std. Err. of Mean
+-------------------------------------------------------------------------------
+VDWAALS                    -14.3124                3.3735              0.0754
+EEL                       -620.2750               10.6873              0.2390
+EGB                       -119.6871                4.0355              0.0902
+ESURF                       10.5654                0.0671              0.0015
+
+G gas                     -634.5874               11.3949              0.2548
+G solv                    -109.1216                4.0238              0.0900
+
+TOTAL                     -743.7090               11.4182              0.2553
+
+
+Differences (Complex - Receptor - Ligand):
+Energy Component            Average              Std. Dev.   Std. Err. of Mean
+-------------------------------------------------------------------------------
+VDWAALS                    -83.8904                4.6981              0.1051
+EEL                       -114.8327               10.3866              0.2323
+EGB                        133.8112                7.4550              0.1667
+ESURF                      -12.4527                0.4031              0.0090
+
+DELTA G gas               -198.7230               10.1956              0.2280
+DELTA G solv               121.3585                7.2850              0.1629
+
+DELTA TOTAL                -77.3645                5.5453              0.1240
+
+
+-------------------------------------------------------------------------------
+-------------------------------------------------------------------------------

@@ -26,12 +26,12 @@ HiCel6A/
 │       ├── 00_preparation/      topology, coordinates and production input (Amber, CHARMM-GUI)
 │       └── rep{1,2,3}/          per replica:
 │           ├── 04_traj/         trajectory processing (cpptraj)
-│           ├── 05_RMSD/         RMSD, RMSF and 2D RMSD
+│           ├── 05_RMSD/         RMSD and RMSF
 │           ├── 06_distance/     catalytic-residue to substrate distances
 │           ├── 07_PCA/          principal components and free-energy landscapes
 │           ├── 08_pcasuite/     collective-motion projections
 │           ├── 09_MMGBSA/       MM-GBSA binding free energy, 200 ns windows
-│           └── 10_extra/        MDDF hydration analysis and correlation inputs
+│           └── 10_correlation/ correlation inputs (rep1)
 ├── scripts/
 │   ├── collect_inputs.sh        rebuilds `inputs/` from the simulation folders
 │   └── water_C1/                water near the anomeric carbon (Figure S12), see its README
@@ -44,11 +44,11 @@ Trajectories are not included because of their size (see Data availability).
 
 | analysis | where |
 |---|---|
-| RMSD, RMSF, 2D RMSD | `inputs/<system>/01_Holo/rep*/05_RMSD/` |
+| RMSD and RMSF | `inputs/<system>/01_Holo/rep*/05_RMSD/` |
 | Substrate–residue distances | `inputs/<system>/01_Holo/rep*/06_distance/` |
 | PCA, free-energy landscapes, collective motions | `inputs/<system>/01_Holo/rep*/07_PCA/`, `08_pcasuite/` |
 | MM-GBSA binding free energy | `inputs/<system>/01_Holo/rep*/09_MMGBSA/` |
-| MDDF hydration analysis | `inputs/<system>/01_Holo/rep*/10_extra/mddf/` |
+| Correlation analysis | `inputs/<system>/01_Holo/rep1/10_correlation/` |
 | Catalytic-position water and water wire (Figure S12) | `scripts/water_C1/` |
 
 ## Data availability
