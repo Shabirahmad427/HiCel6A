@@ -201,7 +201,6 @@ trajin ../03_prod/prod1990ns.mdcrd
 trajin ../03_prod/prod2000ns.mdcrd
 autoimage
 strip :WAT,SOD,CLA
-strip :1
 rms first
 trajout 2us_nowat.nc netcdf nobox
 run
